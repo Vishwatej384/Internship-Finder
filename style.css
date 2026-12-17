@@ -1,0 +1,75 @@
+body {
+  font: 17px/1.5 system-ui;
+  color: #163336;
+  background: #f4f6ef;
+  margin: auto;
+  padding: 5vw;
+  max-width: 780px;
+  overflow-wrap: anywhere;
+}
+header,
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+article,
+fieldset {
+  background: white;
+  padding: 1.5rem;
+  border: 1px solid #cedbd7;
+  border-radius: 1rem;
+  margin: 1rem 0;
+  min-width: 0;
+}
+h2 {
+  margin: 0.25rem 0 1rem;
+}
+p {
+  white-space: pre-wrap;
+}
+button,
+input,
+textarea {
+  font: inherit;
+  border: 1px solid #477170;
+  border-radius: 0.5rem;
+  padding: 0.6rem;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+button {
+  background: #075957;
+  color: white;
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+summary {
+  color: #075957;
+  cursor: pointer;
+}
+label {
+  display: block;
+  text-transform: capitalize;
+}
+label input,
+textarea {
+  display: block;
+  width: 100%;
+  margin: 0.25rem 0 1rem;
+}
+textarea {
+  min-height: 12rem;
+}
+[role="alert"],
+button[value="delete"] {
+  background: #922c20;
+  color: white;
+  padding: 0.6rem;
+}
