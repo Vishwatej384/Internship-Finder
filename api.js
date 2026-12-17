@@ -52,5 +52,13 @@ export function app(db, token) {
     send(res, await db.findById(req.params.id)),
   );
 
+  api.post(path, write, listing, async (req, res) => {
+    const row = await db.create(req.listing);
+    res
+      .status(201)
+      .location(path + "/" + row._id)
+      .json(row);
+  });
+
   return api;
 }
