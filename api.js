@@ -75,5 +75,10 @@ export function app(db, token) {
     send(res, await db.findByIdAndDelete(req.params.id)),
   );
 
+  api.get("/ready", (_, res) =>
+    res.sendStatus(db.db.readyState === 1 ? 200 : 503),
+  );
+  api.use(express.static("dist"));
+
   return api;
 }
