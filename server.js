@@ -12,3 +12,10 @@ try {
   process.exit(1);
 }
 const server = api.listen(Number(process.env.PORT || 5000));
+for (const signal of ["SIGTERM", "SIGINT"])
+  process.once(signal, () => {
+    setTimeout(() => process.exit(1), 15000).unref();
+    server.close(async () => {
+      await mongoose.disconnect();
+    });
+  });
