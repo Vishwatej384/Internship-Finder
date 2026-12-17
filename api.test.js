@@ -27,3 +27,16 @@ test("rejects invalid data before database access", async () => {
       .send({ title, company: "A", location: "Berlin", description: "Test" })
       .expect(400);
 });
+test("does not expose persistence errors", async () => {
+  const broken = request(
+    app(
+      {
+        find() {
+          throw Error("private details");
+        },
+      },
+      token,
+    ),
+  );
+  await broken.get(url).expect(500, { error: "Service error" });
+});
