@@ -71,5 +71,9 @@ export function app(db, token) {
     ),
   );
 
+  api.delete(item, write, async (req, res) =>
+    send(res, await db.findByIdAndDelete(req.params.id)),
+  );
+
   return api;
 }
