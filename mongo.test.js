@@ -46,5 +46,14 @@ test(
     assert.equal(updated.body.title, "Designer");
     await api.delete(headers.location).set(auth).expect(200);
     await api.get(headers.location).expect(404);
+    await db.insertMany(Array.from({ length: 21 }, () => ({ ...data })));
+    const first = (await api.get(url + "?q=Developer").expect(200)).body;
+    assert.equal(first.items.length, 20);
+    assert.equal(first.more, true);
+    const last = (await api.get(url + "?q=Developer&page=2").expect(200)).body;
+    assert.equal(last.items.length, 1);
+    assert.equal(last.more, false);
+    assert.ok(!first.items.some((row) => row._id === last.items[0]._id));
+    await api.get(url + "?q=Architect").expect(200, { items: [], more: false });
   },
 );
