@@ -60,5 +60,16 @@ export function app(db, token) {
       .json(row);
   });
 
+  api.put(item, write, listing, async (req, res) =>
+    send(
+      res,
+      await db.findByIdAndUpdate(
+        req.params.id,
+        { $set: req.listing },
+        { returnDocument: "after", runValidators: true },
+      ),
+    ),
+  );
+
   return api;
 }
