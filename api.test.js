@@ -15,3 +15,15 @@ test("all writes require authorization", async () => {
       .set("Authorization", "Bearer " + "b".repeat(64))
       .expect(401);
 });
+test("rejects malformed identifiers and ambiguous queries", async () => {
+  for (const suffix of ["/bad", "?page=0", "?page=10000", "?q=a&q=b"])
+    await api.get(url + suffix).expect(400);
+});
+test("rejects invalid data before database access", async () => {
+  for (const title of [" ", "x".repeat(121), { $ne: null }])
+    await api
+      .post(url)
+      .set("Authorization", "Bearer " + token)
+      .send({ title, company: "A", location: "Berlin", description: "Test" })
+      .expect(400);
+});
