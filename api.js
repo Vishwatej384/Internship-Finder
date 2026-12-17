@@ -39,5 +39,18 @@ export function app(db, token) {
     });
   });
 
+  api.param("id", (req, res, next, id) =>
+    /^[a-f\d]{24}$/i.test(id)
+      ? next()
+      : res.status(400).json({ error: "Invalid ID" }),
+  );
+  function send(res, row) {
+    if (!row) return res.status(404).json({ error: "Listing unavailable" });
+    res.json(row);
+  }
+  api.get(item, async (req, res) =>
+    send(res, await db.findById(req.params.id)),
+  );
+
   return api;
 }
