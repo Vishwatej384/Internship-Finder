@@ -80,5 +80,15 @@ export function app(db, token) {
   );
   api.use(express.static("dist"));
 
+  api.use((_, res) => res.status(404).json({ error: "Unknown route" }));
+  api.use((err, req, res, next) => {
+    if (res.headersSent) return next(err);
+    const status = err.status >= 400 && err.status < 500 ? err.status : 500;
+    if (status === 500) console.error("Request failed", err.name);
+    res
+      .status(status)
+      .json({ error: status === 500 ? "Service error" : "Invalid request" });
+  });
+
   return api;
 }
